@@ -119,19 +119,21 @@ $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                             <th>البريد الإلكتروني</th>
                                             <th>رقم الهاتف</th>
                                             <th>القسم</th>
-                                            <th>الراتب</th>
+                                            <th>الحالة</th>
                                             <th>الإجراءات</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php foreach ($employees as $employee): ?>
-                                            <tr>
-                                                <td><?php echo $employee['id']; ?></td>
-                                                <td><?php echo htmlspecialchars($employee['name']); ?></td>
+                                        <?php  $i = 1; foreach ($employees as $employee): ?>
+                     
+ 
+                                             <td><?php echo $i++; ?></td>
+                                            
+                                         <td><?php echo htmlspecialchars($employee['name']); ?></td>
                                                 <td><?php echo htmlspecialchars($employee['email']); ?></td>
                                                 <td><?php echo htmlspecialchars($employee['phone']); ?></td>
                                                 <td><?php echo htmlspecialchars($employee['department']); ?></td>
-                                                <td><?php echo number_format($employee['salary'], 2); ?> ر.س</td>
+                                                <td><?php echo htmlspecialchars($employee['status'], 2); ?> </td>
                                                 <td class="action-buttons">
                                                     <a href="edit_employee.php?id=<?php echo $employee['id']; ?>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
                                                     <a href="delete_employee.php?id=<?php echo $employee['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('هل أنت متأكد من حذف هذا الموظف؟')"><i class="bi bi-trash"></i></a>
@@ -151,11 +153,15 @@ $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </div>
-
+<div class="text-center mb-4">
+    <a href="dashboard.php" class="btn btn-primary">
+        <i class="bi bi-arrow-right"></i>
+        رجوع
+    </a>
+</div>
     <div class="footer">
-        <p>جميع الحقوق محفوظة &copy; 2025 - نظام إدارة الموظفين</p>
-        <p>تم التطوير بواسطة [حنان أحمد النجار]</p>
-    </div>
+        <p>جميع الحقوق محفوظة &copy; 2026 - نظام إدارة الموظفين</p>
+     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

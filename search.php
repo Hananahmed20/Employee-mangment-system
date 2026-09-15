@@ -126,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                 <th>البريد الإلكتروني</th>
                                                 <th>رقم الهاتف</th>
                                                 <th>القسم</th>
-                                                <th>الراتب</th>
+                                                <th>الحالة</th>
                                                 <th>الإجراءات</th>
                                             </tr>
                                         </thead>
@@ -138,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                     <td><?php echo htmlspecialchars($employee['email']); ?></td>
                                                     <td><?php echo htmlspecialchars($employee['phone']); ?></td>
                                                     <td><?php echo htmlspecialchars($employee['department']); ?></td>
-                                                    <td><?php echo number_format($employee['salary'], 2); ?> ر.س</td>
+                                                    <td><?php echo htmlspecialchars($employee['status']); ?> </td>
                                                     <td class="action-buttons">
                                                         <a href="edit_employee.php?id=<?php echo $employee['id']; ?>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
                                                         <a href="delete_employee.php?id=<?php echo $employee['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('هل أنت متأكد من حذف هذا الموظف؟')"><i class="bi bi-trash"></i></a>
@@ -161,9 +161,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <div class="footer">
-        <p>جميع الحقوق محفوظة &copy; 2025 - نظام إدارة الموظفين</p>
-        <p>تم التطوير بواسطة [سها يوسف أحمد حمدان]</p>
-    </div>
+        <p>جميع الحقوق محفوظة &copy; 2026 - نظام إدارة الموظفين</p>
+     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

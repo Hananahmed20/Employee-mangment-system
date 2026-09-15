@@ -25,13 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $department = $_POST['department'];
-    $salary = $_POST['salary'];
+    $status = $_POST['status'];
 
     // التحقق من صحة البيانات
-    if (!empty($name) && !empty($email) && !empty($phone) && !empty($department) && !empty($salary)) {
+    if (!empty($name) && !empty($email) && !empty($phone) && !empty($department) && !empty($status)) {
         try {
-            $stmt = $pdo->prepare("UPDATE employees SET name = ?, email = ?, phone = ?, department = ?, salary = ? WHERE id = ?");
-            $stmt->execute([$name, $email, $phone, $department, $salary, $id]);
+            $stmt = $pdo->prepare("UPDATE employees SET name = ?, email = ?, phone = ?, department = ?, status = ? WHERE id = ?");
+            $stmt->execute([$name, $email, $phone, $department, $status, $id]);
             
             header("Location: index.php?message=" . urlencode("تم تعديل بيانات الموظف بنجاح"));
             exit();
@@ -161,10 +161,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <option value="الدعم الفني" <?php echo ($employee['department'] == 'الدعم الفني') ? 'selected' : ''; ?>>الدعم الفني</option>
                                 </select>
                             </div>
-                            <div class="mb-3">
-                                <label for="salary" class="form-label">الراتب (ر.س)</label>
-                                <input type="number" step="0.01" class="form-control" id="salary" name="salary" value="<?php echo $employee['salary']; ?>" required>
-                            </div>
+  <div class="mb-3">
+                                <label for="status" class="form-label">الحالة</label>
+                                <select class="form-select" id="status" name="status" required>
+                                    <option value="">اختر الحالة</option>
+                                    <option value="متزوج ">متزوج </option>
+                                    <option value="أعزب">أعزب</option>
+                                     <option value="مطلقة">مطلقة</option>
+                                     <option value="أرملة">أرملة</option>
+                                </select>
+
+                             </div>                            </div>
                             <div class="d-grid gap-2">
                                 <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> حفظ التعديلات</button>
                                 <a href="index.php" class="btn btn-secondary"><i class="bi bi-x-circle"></i> إلغاء</a>
@@ -177,9 +184,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <div class="footer">
-        <p>جميع الحقوق محفوظة &copy; 2025 - نظام إدارة الموظفين</p>
-        <p>تم التطوير بواسطة [سها يوسف أحمد حمدان]</p>
-    </div>
+        <p>جميع الحقوق محفوظة &copy; 2026 - نظام إدارة الموظفين</p>
+     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
